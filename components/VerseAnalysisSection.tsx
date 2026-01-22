@@ -267,6 +267,40 @@ export const VerseAnalysisSection: React.FC<Props> = ({ data, onChange }) => {
                 </div>
 
                 <div className="p-6 flex flex-col flex-grow relative overflow-y-auto no-scrollbar">
+                    <div className="mb-6">
+                        <div className="flex items-center gap-2 mb-2">
+                             <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+                             <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Logic Map Outline (Paragraph Matching)</span>
+                        </div>
+                        <div className="border border-emerald-100 rounded-xl overflow-hidden bg-emerald-50/30">
+                            {analysisNodes.length === 0 ? (
+                                <div className="p-4 text-[11px] text-gray-400 italic">
+                                    Logic map is empty. Add sections to match paragraphs and verses.
+                                </div>
+                            ) : (
+                                <div className="divide-y divide-emerald-100">
+                                    {analysisNodes.map((node) => (
+                                        <button
+                                            key={node.id}
+                                            onClick={() => setSelectedNodeId(node.id)}
+                                            className={`w-full text-left px-4 py-2 transition-all ${selectedNodeId === node.id ? 'bg-emerald-600 text-white' : 'hover:bg-emerald-100'}`}
+                                            style={{ paddingLeft: `${(node.depth - 1) * 14 + 16}px` }}
+                                        >
+                                            <div className="flex items-center gap-2">
+                                                <span className={`text-[9px] font-black px-2 py-0.5 rounded ${selectedNodeId === node.id ? 'bg-white/20' : 'bg-emerald-200 text-emerald-900'}`}>
+                                                    {node.displayIdx}
+                                                </span>
+                                                <span className="text-[11px] font-bold">{node.title || '(No title)'}</span>
+                                            </div>
+                                            <div className={`text-[10px] ${selectedNodeId === node.id ? 'text-emerald-50' : 'text-emerald-700'} italic mt-0.5`}>
+                                                {node.subtitle || 'Enter verse range for this paragraph'}
+                                            </div>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </div>
                     {commentaryRefText && (
                         <div className="mb-4 p-4 bg-indigo-50 border border-indigo-100 rounded-xl text-[10px] text-indigo-900 relative shadow-sm animate-in slide-in-from-top duration-300">
                             <button onClick={() => setCommentaryRefText('')} className="absolute top-1 right-2 text-indigo-300 hover:text-indigo-600">✕</button>
